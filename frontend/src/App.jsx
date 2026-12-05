@@ -11,10 +11,10 @@ import RegistrationForm from './components/RegistrationForm'
 function App() {
   return (
     <Routes>
-      <div>
+    
         <Route path ="/" element={<Homepage />} />
         <Route path="/register" element={<RegistrationForm/>} />
-      </div>
+ 
     </Routes>
   )
 }
