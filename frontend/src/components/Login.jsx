@@ -6,7 +6,7 @@ import { AuthContext } from "../context/authContext";
 
 const API_URL = import.meta.env.VITE_API_URL
 export default function Login(){
-    const {login} = useContext(AuthContext);
+    const {login, user} = useContext(AuthContext);
     const navigate = useNavigate();
     const [error, setError] = useState('');
     const [email, setEmail] = useState('');
@@ -30,7 +30,8 @@ export default function Login(){
                 throw new Error(data.message || 'Login Failed')
             }
             if(data.token){
-                login(data.token);
+                login(data.token, data.user);
+                
             }else{
                 throw new Error("No token returned by server");
             }
@@ -45,12 +46,16 @@ export default function Login(){
 
 
     return(
-        <form onSubmit={handleSubmit}>
+        
+        <form onSubmit={handleSubmit} className="flex flex-col border-1 border-solid w-fit p-5">
+            <h2>
+                Log In
+            </h2>
             <label>Email Address:</label>
             <input type="email" id="email" placeholder="Enter your email address" value={email} onChange={(e)=>setEmail(e.target.value)}/>
             <label>Password:</label>
             <input type="password" id="password" placeholder="Enter your password" value={password} onChange={(e)=>setPassword(e.target.value)}/>
-            <button type="submit" disabled={submitting}>Log In</button>
+            <button type="submit" disabled={submitting} className="border-solid border-1">Log In</button>
             {error && <p role="alert">{error}</p>}
         </form>
     )

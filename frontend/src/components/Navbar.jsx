@@ -9,7 +9,8 @@ export default function Navbar(){
     return(
         <nav>
             {isLoggedIn?(
-                <><Link to='/dashboard'>Dashboard</Link>
+                <>
+                {/* // <><Link to='/dashboard'>Dashboard</Link> */}
                 <Logout/>
                 </>
             ):(
