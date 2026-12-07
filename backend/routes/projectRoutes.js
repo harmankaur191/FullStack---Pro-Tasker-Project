@@ -36,7 +36,7 @@ router.get('/projects',async(req, res)=>{
             return res.status(401).json({message:"Login required"});
         }
 
-        const projects = (await Project.find({user:userId},'-user')).toSorted({creatAt:-1});
+        const projects = (await Project.find({user:userId},'-user'));
 
         if(!projects){
             return res.status(404).json({message:"No projects found!"});
@@ -65,7 +65,7 @@ router.get('/projects/:id', async(req, res)=>{
             return res.status(400).json({message:'Invalid project Id'});
         }
 
-        const project = await Project.findOne({_id:projectId}).sort({createdAt:-1});
+        const project = await Project.findOne({_id:projectId})
         if(!project){
             return res.status(404).json({message: 'Project not found!'});
 

@@ -29,12 +29,13 @@ function getInitialToken(){
     if(!savedToken) return null;
     if(isExpired(savedToken)){
         localStorage.removeItem("token");
+        localStorage.removeItem("user");
         return null;
     }
     return savedToken;
 }
 function getInitialUser(){
-    if(!getInitialUser()){
+    if(!getInitialToken()){
         localStorage.removeItem("user");
         return null;
     }
@@ -49,7 +50,7 @@ function getInitialUser(){
     }
 }
 export default function AuthContextProvider({children}){
-    const [user, setUser] = useState(null);
+    const [user, setUser] = useState(getInitialUser);
     
     const [token, setToken] = useState(getInitialToken);
 
@@ -72,6 +73,7 @@ export default function AuthContextProvider({children}){
     },[]);
     const logout=useCallback(()=>{
        localStorage.removeItem("token");
+       localStorage.removeItem("user");
         setToken(null);
         setUser(null);
     },[]);
