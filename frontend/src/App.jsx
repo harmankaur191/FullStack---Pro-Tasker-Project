@@ -6,16 +6,20 @@ import { Route } from 'react-router';
 import RegistrationForm from './components/RegistrationForm'
 import Login from './components/Login'
 import AuthContextProvider from './context/authContext'
-
+import Dashboard from './components/Dashboard';
+import { ProtectedRoute } from './components/ProtectedRoute';
+import Navbar from './components/Navbar';
 function App() {
 
   return (
     <AuthContextProvider>
+      <Navbar/>
     <Routes>
     
         <Route path ="/" element={<Homepage />} />
         <Route path="/register" element={<RegistrationForm/>} />
         <Route path="/login" element={<Login/>}/>
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard/></ProtectedRoute>}/>
  
     </Routes>
     </AuthContextProvider>
