@@ -1,8 +1,12 @@
+import { useContext } from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
+import { AuthContext } from "../context/authContext";
+
 const API_URL = import.meta.env.VITE_API_URL
 export default function Login(){
+    const {login} = useContext(AuthContext);
     const navigate = useNavigate();
     const [error, setError] = useState('');
     const [email, setEmail] = useState('');
@@ -26,7 +30,9 @@ export default function Login(){
                 throw new Error(data.message || 'Login Failed')
             }
             if(data.token){
-                localStorage.setItem("token", data.token);
+                login(data.token);
+            }else{
+                throw new Error("No token returned by server");
             }
             navigate("/dashboard")
         }catch(e){
@@ -45,7 +51,7 @@ export default function Login(){
             <label>Password:</label>
             <input type="password" id="password" placeholder="Enter your password" value={password} onChange={(e)=>setPassword(e.target.value)}/>
             <button type="submit" disabled={submitting}>Log In</button>
-            {/* {error && <p role="alert">{error}</p>} */}
+            {error && <p role="alert">{error}</p>}
         </form>
     )
 }
