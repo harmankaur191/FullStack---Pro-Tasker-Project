@@ -58,6 +58,7 @@ export default function TaskDetails() {
             setDeleting(false);
         }
     }
+   
 
     return (
         <div className="min-h-screen bg-gray-50 flex items-center p-6">
@@ -67,7 +68,7 @@ export default function TaskDetails() {
                     <Link to="/dashboard" className="text-sm font-medium text-gray-600 hover:text-gray-900">
                         Back to Dashboard</Link>
                     <div className="flex gap-2">
-                        <button className="text-sm font-medium text-gray-600 hover:text-gray-900 p-1 bg-gray-200 rounded-lg" >Edit</button>
+                        <Link className="text-sm font-medium text-gray-600 hover:text-gray-900 p-1 bg-gray-200 rounded-lg" to={`/tasks/${task._id}/edit`} state={{task}} >Edit</Link>
                         <button className="text-sm font-medium text-gray-600 hover:text-gray-900  bg-gray-200 p-1 rounded-lg" onClick={handleDeleteTask}>Delete</button>
 
                     </div>

@@ -26,6 +26,7 @@ export default function EditProject() {
 
         if(!title){
             setError("Title is required");
+            return;
         } 
         if(!description){
             setError("Description is required.");
@@ -69,9 +70,9 @@ export default function EditProject() {
     return (
         <div >
             <form className=" flex flex-col p-5 gap-5" onSubmit={handleSubmit}>
-                <label htmlFor="task-title">Title</label>
+                <label htmlFor="title">Title</label>
                 <input type="text" value={title} id="title" placeholder="Enter title" onChange={(e) => setTitle(e.target.value)} />
-                <label htmlFor="task-description">Description</label>
+                <label htmlFor="description">Description</label>
                 <input type="text" value={description} id="description" placeholder="Enter description" onChange={(e) => setDescription(e.target.value)} />
                 
                 {error && <p>{error}</p>}

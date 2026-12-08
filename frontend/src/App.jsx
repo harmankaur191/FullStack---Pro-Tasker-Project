@@ -13,6 +13,7 @@ import AddTaskPage from './components/AddTaskPage';
 import AddProject from './components/AddProject';
 import EditProject from './components/EditProject';
 import TaskDetails from './components/TaskDetails';
+import EditTask from './components/EditTask';
 function App() {
 
   return (
@@ -27,7 +28,8 @@ function App() {
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard/></ProtectedRoute>}/>
         <Route path="/projects/:projectId/tasks" element={<AddTaskPage/>}/>
         <Route path="projects/:projectId/edit" element={<EditProject/>}/>
-        <Route path="tasks/:taskId" element={<TaskDetails/>}/>
+        <Route path="/tasks/:taskId" element={<TaskDetails/>}/>
+         <Route path="/tasks/:taskId/edit" element={<EditTask/>}/>
 
     </Routes>
     </AuthContextProvider>
