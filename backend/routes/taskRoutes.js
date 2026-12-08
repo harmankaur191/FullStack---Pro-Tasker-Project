@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import express from 'express';
-import Project from '../../models/Project.js';
-import authentication from '../../middleware/auth.js'
-import Task from '../../models/Task.js';
+import Project from '../models/Project.js';
+import authentication from '../middleware/auth.js'
+import Task from '../models/Task.js';
 import mongoose from 'mongoose';
 const router = express.Router();
 const secret = process.env.JWT_SECRET;

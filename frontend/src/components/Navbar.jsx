@@ -7,7 +7,7 @@ export default function Navbar(){
 
     const {isLoggedIn} = useContext(AuthContext);
     return(
-        <nav>
+        <nav className="bg-black text-white">
             {isLoggedIn?(
                 <>
                 {/* // <><Link to='/dashboard'>Dashboard</Link> */}

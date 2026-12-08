@@ -3,6 +3,7 @@ import express from 'express';
 import connection from './db/connection.js';
 import userRoutes from './routes/userRoutes.js';
 import projectRoutes from './routes/projectRoutes.js';
+import taskRoutes from './routes/taskRoutes.js';
 import cors from 'cors';
 
 connection
@@ -23,6 +24,7 @@ app.use(
 
 app.use('/api', userRoutes);
 app.use('/api',projectRoutes);
+app.use('/api',taskRoutes);
 
 app.listen(PORT, () => {
     console.log(` Now listening on localhost:${PORT}`)

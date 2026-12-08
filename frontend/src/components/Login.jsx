@@ -47,7 +47,7 @@ export default function Login(){
 
     return(
         
-        <form onSubmit={handleSubmit} className="flex flex-col border-1 border-solid w-fit p-5">
+        <form onSubmit={handleSubmit} className="flex flex-col border-1 border-solid w-fit p-5 justify-self-center h-fit self-center">
             <h2>
                 Log In
             </h2>
