@@ -9,6 +9,7 @@ import AuthContextProvider from './context/authContext'
 import Dashboard from './components/Dashboard';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
+import AddTaskPage from './components/AddTaskPage';
 function App() {
 
   return (
@@ -19,7 +20,9 @@ function App() {
         <Route path ="/" element={<Homepage />} />
         <Route path="/register" element={<RegistrationForm/>} />
         <Route path="/login" element={<Login/>}/>
+        
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard/></ProtectedRoute>}/>
+         <Route path="/projects/:projectId/tasks" element={<AddTaskPage/>}/>
  
     </Routes>
     </AuthContextProvider>

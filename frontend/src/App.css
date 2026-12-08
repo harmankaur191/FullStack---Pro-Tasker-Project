@@ -1,2 +1,17 @@
 @import "tailwindcss";
 
+button{
+    background-color: black;
+    color:white;
+    max-width: fit-content;
+    
+}
+
+input{
+    border: 1px solid black;
+
+}
+
+select{
+    border: 1px solid black;
+}

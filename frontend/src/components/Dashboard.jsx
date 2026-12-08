@@ -20,7 +20,7 @@ export default function Dashboard() {
     const [tasksByProject, setTaskByProject] = useState({});
     const [TaskLoading, setTaskLoading] = useState(null);
     const [taskError, setTaskError] = useState({});
-    console.log(user);
+
 
     const handleAuthorized = useCallback(() => {
         logout();
@@ -52,7 +52,7 @@ export default function Dashboard() {
                     navigate("/login", { replace: true });
                     return;
                 }
-                const data = await res.json().catch(()=>({}));
+                const data = await res.json().catch(() => ({}));
                 if (!res.ok) {
                     throw new Error(data.message);
                 }
@@ -112,10 +112,13 @@ export default function Dashboard() {
         <div>
             <h1>Hi, {user?.username}!</h1>
             {error && <p>{error}</p>}
+
+            <button><Link to="/projects">Add Project</Link></button>
             <section>
                 <h2>Projects</h2>
+
                 <ul>
-                  
+
                     {projects.map((project) => {
                         const isExpanded = expandedProjectId === project._id;
                         const tasks = tasksByProject[project._id] || [];
@@ -124,6 +127,7 @@ export default function Dashboard() {
 
                             <li key={project._id}>
                                 <button type="button" onClick={() => handleToggleProject(project._id)}>{project.title}</button>
+                                <Link to={`/projects/${project._id}/tasks`}> Add Task</Link>
                                 {isExpanded && (
                                     <div>
                                         {TaskLoading === project._id && <p>Loading tasks ...</p>}
@@ -142,6 +146,7 @@ export default function Dashboard() {
                                 )}
 
                             </li>
+
                         )
                     })}
 
