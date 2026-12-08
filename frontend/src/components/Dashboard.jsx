@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 import getTasks from "../utils/fetchTasks";
 import { useCallback } from "react";
+import handleDeleteProject from "../utils/handleDeleteProject";
 
 
 const API_URL = import.meta.env.VITE_API_URL
@@ -20,7 +21,7 @@ export default function Dashboard() {
     const [tasksByProject, setTaskByProject] = useState({});
     const [TaskLoading, setTaskLoading] = useState(null);
     const [taskError, setTaskError] = useState({});
-
+    const [deletingProjectId, setDeletingProjectId] = useState(null);
 
     const handleAuthorized = useCallback(() => {
         logout();
@@ -75,6 +76,17 @@ export default function Dashboard() {
         return () => controller.abort();
     }, [token, logout, navigate]);
 
+    async function onDeleteProject(projectId){
+        setDeletingProjectId(projectId);
+        try{
+            await handleDeleteProject(projectId, token);
+            setProjects((prev)=>prev.filter((p)=> p._id!== projectId));
+        }catch(error){
+            alert(error.message || "Failed to delete project");
+        }finally{
+            setDeletingProjectId(null);
+        }
+    }
     async function handleToggleProject(projectId) {
         const expand = !expandedProjectId.has(projectId);
 
@@ -126,11 +138,14 @@ export default function Dashboard() {
                     {projects.map((project) => {
                         const isExpanded = expandedProjectId.has(project._id);
                         const tasks = tasksByProject[project._id] || [];
+                        const isDeleting = deletingProjectId === project._id;
                         return (
                             <li key={project._id} className="flex flex-col justify-between px-5">
                                 <button type="button" onClick={() => handleToggleProject(project._id)}>{project.title}</button>
                                 <Link to={`/projects/${project._id}/tasks`}> Add Task</Link>
                                 <Link to={`/projects/${project._id}/edit`} state={{project}}>Edit</Link>
+                                <button type="button" onClick={()=>onDeleteProject(project._id)} disabled={isDeleting}>Delete</button>
+                                {isDeleting ? "Deleting": "Delete"}
                                 {isExpanded && (
                                     <div>
                                         {TaskLoading === project._id && <p>Loading tasks ...</p>}
