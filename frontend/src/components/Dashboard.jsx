@@ -113,7 +113,7 @@ export default function Dashboard() {
             <h1>Hi, {user?.username}!</h1>
             {error && <p>{error}</p>}
 
-            <button><Link to="/projects">Add Project</Link></button>
+           <Link to="/projects/new">Add Project</Link>
             <section>
                 <h2>Projects</h2>
 
