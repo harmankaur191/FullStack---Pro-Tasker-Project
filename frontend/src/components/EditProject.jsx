@@ -1,0 +1,82 @@
+const API_URL = import.meta.env.VITE_API_URL
+import { useContext, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router";
+import { AuthContext } from "../context/authContext";
+export default function EditProject() {
+
+    const { projectId } = useParams();
+    const { token, logout } = useContext(AuthContext);
+    const navigate = useNavigate();
+    const location = useLocation();
+    const project = location.state?.project;
+    const targetId = project?._id || projectId;
+    const [title, setTitle] = useState(project?.title || "");
+    const [description, setDescription] = useState(project?.description || "");
+    
+    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState("");
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+        if(!token){
+            logout();
+            navigate("/login", {replace:true});
+            return;
+        }
+
+        if(!title){
+            setError("Title is required");
+        } 
+        if(!description){
+            setError("Description is required.");
+            return;
+        }
+        setSubmitting(true);
+        setError("");
+          try{
+            const res = await fetch(`${API_URL}/api/projects/${targetId}`,{
+                 method:"PUT",
+            headers:{
+                "Content-Type":"application/json",
+                Authorization:`Bearer ${token}`,
+            },
+            body: JSON.stringify({
+                title:title,
+                description:description
+            }),
+            });
+            const data = await res.json().catch(()=>({}))
+            if(res.status === 401){
+                logout();
+                navigate("/login", {replace:true});
+                return;
+            }
+            if(!res.ok){
+                throw new Error(data.message || "Failed to update project");
+            }
+            alert("project updated successfully");
+            navigate("/dashboard", {replace:true});
+
+        }catch(e){
+            setError(e.message || "Failed to update project");
+
+        }finally{
+            setSubmitting(false);
+        }
+
+
+    }
+    return (
+        <div >
+            <form className=" flex flex-col p-5 gap-5" onSubmit={handleSubmit}>
+                <label htmlFor="task-title">Title</label>
+                <input type="text" value={title} id="title" placeholder="Enter title" onChange={(e) => setTitle(e.target.value)} />
+                <label htmlFor="task-description">Description</label>
+                <input type="text" value={description} id="description" placeholder="Enter description" onChange={(e) => setDescription(e.target.value)} />
+                
+                {error && <p>{error}</p>}
+                <button type="submit" disabled={submitting} className="py-2 px-3 rounded-sm">Submit</button>
+            </form>
+        </div>
+    )
+}

@@ -16,7 +16,7 @@ export default function Dashboard() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    const [expandedProjectId, setExpandedProjectId] = useState(null);
+    const [expandedProjectId, setExpandedProjectId] = useState(()=>new Set());
     const [tasksByProject, setTaskByProject] = useState({});
     const [TaskLoading, setTaskLoading] = useState(null);
     const [taskError, setTaskError] = useState({});
@@ -76,13 +76,18 @@ export default function Dashboard() {
     }, [token, logout, navigate]);
 
     async function handleToggleProject(projectId) {
-        if (expandedProjectId === projectId) {
-            setExpandedProjectId(null);
-            return;
-        }
+        const expand = !expandedProjectId.has(projectId);
 
-        setExpandedProjectId(projectId);
-        if (tasksByProject[projectId]) return;
+        setExpandedProjectId((prev)=>{
+            const next = new Set(prev);
+            if(next.has(projectId)){
+                next.delete(projectId);
+            }else{
+                next.add(projectId);
+            }
+            return next;
+        });
+        if (tasksByProject[projectId] || !expand) return;
 
         setTaskLoading(projectId);
         setTaskError((prev) => ({
@@ -118,16 +123,14 @@ export default function Dashboard() {
                 <h2>Projects</h2>
 
                 <ul>
-
                     {projects.map((project) => {
-                        const isExpanded = expandedProjectId === project._id;
+                        const isExpanded = expandedProjectId.has(project._id);
                         const tasks = tasksByProject[project._id] || [];
                         return (
-
-
-                            <li key={project._id}>
+                            <li key={project._id} className="flex flex-col justify-between px-5">
                                 <button type="button" onClick={() => handleToggleProject(project._id)}>{project.title}</button>
                                 <Link to={`/projects/${project._id}/tasks`}> Add Task</Link>
+                                <Link to={`/projects/${project._id}/edit`} state={{project}}>Edit</Link>
                                 {isExpanded && (
                                     <div>
                                         {TaskLoading === project._id && <p>Loading tasks ...</p>}

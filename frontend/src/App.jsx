@@ -11,6 +11,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
 import AddTaskPage from './components/AddTaskPage';
 import AddProject from './components/AddProject';
+import EditProject from './components/EditProject';
 function App() {
 
   return (
@@ -24,7 +25,7 @@ function App() {
         <Route path="projects/new" element={<AddProject/>} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard/></ProtectedRoute>}/>
         <Route path="/projects/:projectId/tasks" element={<AddTaskPage/>}/>
- 
+        <Route path="projects/:projectId/edit" element={<EditProject/>}/>
     </Routes>
     </AuthContextProvider>
   )
