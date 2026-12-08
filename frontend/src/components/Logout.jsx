@@ -19,7 +19,7 @@ export default function Logout(){
 
 
     return(
-        <button type="button" onClick={handleLogout}>
+        <button type="button" className="text-white" onClick={handleLogout}>
             Logout
         </button>
     )

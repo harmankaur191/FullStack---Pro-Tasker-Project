@@ -126,35 +126,55 @@ export default function Dashboard() {
     }
 
     return (
-        <div>
+        <div className="flex flex-col p-5 gap-5">
             <h1>Hi, {user?.username}!</h1>
             {error && <p>{error}</p>}
-
-           <Link to="/projects/new">Add Project</Link>
+            <div className="flex flex-inline justify-between">
+            <h2 className="">Your Projects</h2>
+           <Link to="/projects/new" className="addTask">Add Project</Link>
+         </div>
             <section>
-                <h2>Projects</h2>
+                
 
-                <ul>
+                <ul className="flex flex-col gap-2 ">
                     {projects.map((project) => {
                         const isExpanded = expandedProjectId.has(project._id);
                         const tasks = tasksByProject[project._id] || [];
                         const isDeleting = deletingProjectId === project._id;
                         return (
-                            <li key={project._id} className="flex flex-col justify-between px-5">
-                                <button type="button" onClick={() => handleToggleProject(project._id)}>{project.title}</button>
-                                <Link to={`/projects/${project._id}/tasks`}> Add Task</Link>
-                                <Link to={`/projects/${project._id}/edit`} state={{project}}>Edit</Link>
-                                <button type="button" onClick={()=>onDeleteProject(project._id)} disabled={isDeleting}>Delete</button>
-                                {isDeleting ? "Deleting": "Delete"}
+                            <li key={project._id} className="flex flex-col justify-between p-5 border-1 border-gray-400 rounded-md">
+                                <div className="flex flex-inline gap-10 justify-between">
+                                    <div className="flex gap-5">
+                                        <button type="button" onClick={() => handleToggleProject(project._id)}>
+                                   <h4>{project.title}</h4> 
+                                </button>
+                                </div>
+                                <div className="description">
+                                    
+                                    {project.description}
+                                </div>
+                                
+                                    
+                                
+                                <div className="flex gap-5">
+                                <Link to={`/projects/${project._id}/tasks`} className="bg-blue-600 px-3 py-1 rounded-md text-white"> Add Task</Link>
+                                <Link to={`/projects/${project._id}/edit`} state={{project}} className="bg-green-600 px-3 py-1rounded-md text-white">Edit</Link>
+                                <button type="button" onClick={()=>onDeleteProject(project._id)} disabled={isDeleting} className="bg-red-600  py-1 px-3 rounded-md text-white">Delete</button>
+                                {/* {isDeleting ? "Deleting": "Delete"} */}
+                                </div>
+                                </div>
                                 {isExpanded && (
                                     <div>
                                         {TaskLoading === project._id && <p>Loading tasks ...</p>}
                                         {taskError[project._id] && (<p>{taskError[project._id]}</p>)}
                                         {TaskLoading !== project._id && !taskError[project._id] && (tasks.length === 0 ?
                                             (<p>No Tasks for this project</p>) : (
-                                                <ul>
+                                                <ul className="flex flex-col gap-3 ">
+                                                    Tasks
                                                     {tasks.map((task) => (
-                                                        <li key={task._id}>{task.title}</li>
+                                                        <li key={task._id} className=" border-1 border-gray-400 p-2 rounded-md">
+                                                            <Link to={`/tasks/${task._id}`} state={{task}}>{task.title}</Link>
+                                                        </li>
                                                     ))}
                                                 </ul>
                                             )

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 button{
-    background-color: black;
-    color:rgb(255, 255, 255);
+    /* background-color: black; */
+    color:black;
     max-width: fit-content;
     
 }
@@ -16,5 +16,30 @@ select{
     border: 1px solid black;
 }
 body{
-    background-color: rgb(216, 233, 241);
+    background-color:rgba(239, 242, 244, 0.899);
+}
+h1{
+    color:rgba(10, 136, 209, 0.899);
+    font-size:50px;
+}
+h2{
+      color:rgba(10, 136, 209, 0.899);
+    font-size:30px;
+}
+
+.addTask{
+    background-color: rgb(28, 76, 144);
+    padding: 1%;
+    color:white;
+    border-radius: 5px;
+    max-width: fit-content;
+}
+
+h4{
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.description{
+    font-size: 18px;
 }
