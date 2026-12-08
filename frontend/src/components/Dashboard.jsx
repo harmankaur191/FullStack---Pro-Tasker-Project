@@ -17,7 +17,7 @@ export default function Dashboard() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    const [expandedProjectId, setExpandedProjectId] = useState(()=>new Set());
+    const [expandedProjectId, setExpandedProjectId] = useState(() => new Set());
     const [tasksByProject, setTaskByProject] = useState({});
     const [TaskLoading, setTaskLoading] = useState(null);
     const [taskError, setTaskError] = useState({});
@@ -76,25 +76,25 @@ export default function Dashboard() {
         return () => controller.abort();
     }, [token, logout, navigate]);
 
-    async function onDeleteProject(projectId){
+    async function onDeleteProject(projectId) {
         setDeletingProjectId(projectId);
-        try{
+        try {
             await handleDeleteProject(projectId, token);
-            setProjects((prev)=>prev.filter((p)=> p._id!== projectId));
-        }catch(error){
+            setProjects((prev) => prev.filter((p) => p._id !== projectId));
+        } catch (error) {
             alert(error.message || "Failed to delete project");
-        }finally{
+        } finally {
             setDeletingProjectId(null);
         }
     }
     async function handleToggleProject(projectId) {
         const expand = !expandedProjectId.has(projectId);
 
-        setExpandedProjectId((prev)=>{
+        setExpandedProjectId((prev) => {
             const next = new Set(prev);
-            if(next.has(projectId)){
+            if (next.has(projectId)) {
                 next.delete(projectId);
-            }else{
+            } else {
                 next.add(projectId);
             }
             return next;
@@ -130,11 +130,11 @@ export default function Dashboard() {
             <h1>Hi, {user?.username}!</h1>
             {error && <p>{error}</p>}
             <div className="flex flex-inline justify-between">
-            <h2 className="">Your Projects</h2>
-           <Link to="/projects/new" className="addTask">Add Project</Link>
-         </div>
+                <h2 className="">Your Projects</h2>
+                <Link to="/projects/new" className="addTask">Add Project</Link>
+            </div>
             <section>
-                
+
 
                 <ul className="flex flex-col gap-2 ">
                     {projects.map((project) => {
@@ -146,22 +146,22 @@ export default function Dashboard() {
                                 <div className="flex flex-inline gap-10 justify-between">
                                     <div className="flex gap-5">
                                         <button type="button" onClick={() => handleToggleProject(project._id)}>
-                                   <h4>{project.title}</h4> 
-                                </button>
-                                </div>
-                                <div className="description">
-                                    
-                                    {project.description}
-                                </div>
-                                
-                                    
-                                
-                                <div className="flex gap-5">
-                                <Link to={`/projects/${project._id}/tasks`} className="bg-blue-600 px-3 py-1 rounded-md text-white"> Add Task</Link>
-                                <Link to={`/projects/${project._id}/edit`} state={{project}} className="bg-green-600 px-3 py-1rounded-md text-white">Edit</Link>
-                                <button type="button" onClick={()=>onDeleteProject(project._id)} disabled={isDeleting} className="bg-red-600  py-1 px-3 rounded-md text-white">Delete</button>
-                                {/* {isDeleting ? "Deleting": "Delete"} */}
-                                </div>
+                                            <h4>{project.title}</h4>
+                                        </button>
+                                    </div>
+                                    <div className="description">
+
+                                        {project.description}
+                                    </div>
+
+
+
+                                    <div className="flex gap-5">
+                                        <Link to={`/projects/${project._id}/tasks`} className="bg-blue-600 px-3 py-1 rounded-md text-white"> Add Task</Link>
+                                        <Link to={`/projects/${project._id}/edit`} state={{ project }} className="bg-green-600 px-3 py-1rounded-md text-white">Edit</Link>
+                                        <button type="button" onClick={() => onDeleteProject(project._id)} disabled={isDeleting} className="bg-red-600  py-1 px-3 rounded-md text-white">Delete</button>
+                                        {/* {isDeleting ? "Deleting": "Delete"} */}
+                                    </div>
                                 </div>
                                 {isExpanded && (
                                     <div>
@@ -172,8 +172,20 @@ export default function Dashboard() {
                                                 <ul className="flex flex-col gap-3 ">
                                                     Tasks
                                                     {tasks.map((task) => (
-                                                        <li key={task._id} className=" border-1 border-gray-400 p-2 rounded-md">
-                                                            <Link to={`/tasks/${task._id}`} state={{task}}>{task.title}</Link>
+                                                        <li key={task._id} className="flex border-1 border-gray-400 p-2 rounded-md justify-between gap-2">
+                                                            <Link to={`/tasks/${task._id}`} state={{ task, projectId: project._id }}>{task.title}
+                                                            
+                                                                <p>{task.description}</p>
+                                                               
+                                                            <section className="flex flex-inline">
+                                                                <p>Status:
+                                                                   <span>{task.status}</span>
+                                                                </p>
+                                                                <p>Due Date:
+                                                                   <span>{task.status}</span>
+                                                                </p>
+                                                            </section>
+                                                            </Link>
                                                         </li>
                                                     ))}
                                                 </ul>
