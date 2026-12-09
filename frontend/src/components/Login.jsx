@@ -11,7 +11,7 @@ export default function Login() {
     const { login, user } = useContext(AuthContext);
     const navigate = useNavigate();
 
-    //Form inout values and UI feedback states
+    //Form input values and UI feedback states
     const [error, setError] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -72,10 +72,11 @@ export default function Login() {
 
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4 b" style={{backgroundImage:`url(${loginBg})`, backgroundSize:"cover"}}>
+        <div className="flex min-h-dvh items-center justify-center bg-slate-100 px-4 b" style={{backgroundImage:`url(${loginBg})`, backgroundSize:"cover", backgroundPosition:"center", backgroundRepeat:"no-repeat"}}>
             {/* login card container */}
             <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
                 <div className="space-y-1">
+                    <h1>Pro-Tasker</h1>
                     <h2 className="text-2xl font-semibold tracking-tight">Log In</h2>
 
                     <p className="text-sm text-slate-500">Sign In to acces your projects and tasks.</p>
@@ -88,7 +89,7 @@ export default function Login() {
                 
                 <button type="submit" disabled={submitting} className="mt-1 rounded-lg bg-slate-900 px-4 py-2  font-medium text-sm font-medium text-white transition hover:bg-slate-800 disabled:opacity-60 self-center">Log In</button>
                {/* alert for validation or login errors */}
-                {error && <p role="alert">{error}</p>}
+                {error && <p role="alert" className="text-red-800">{error}</p>}
                 {/* link to RegisteratioForm */}
                 <p className="text-sm text-slate-500">Don't have an account! <span className="text-black"><Link to="/register ">Register Now!</Link></span></p>
             </form>
