@@ -23,6 +23,7 @@ export default function Login() {
     }
 
     async function handleSubmit(e) {
+        //Prevent full page reload on form submission
         e.preventDefault();
 
         if(!email){
@@ -33,10 +34,12 @@ export default function Login() {
             setError("password is required");
             return;
         }
+        //clear any error and disable the submit button while the request runs
         setError("");
         setSubmitting(true);
 
         try {
+            //make POST request and send login credentials as JSON to the backend authentication endpoint
             const res = await fetch(`${API_URL}/api/users/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -44,9 +47,11 @@ export default function Login() {
             });
 
             const data = await res.json();
+            // throw an error for non HTTP responses
             if (!res.ok) {
                 throw new Error(data.message || 'Login Failed')
             }
+            // require a token before saving auth state and navigating
             if (data.token) {
                 login(data.token, data.user);
 
@@ -55,8 +60,11 @@ export default function Login() {
             }
             navigate("/dashboard", {replace: true});
         } catch (e) {
+
+            // display errors to the user
             setError(e.message || 'Login Failed');
         } finally {
+            //re-enable the form once the request fnishes
             setSubmitting(false);
         }
 
@@ -64,7 +72,8 @@ export default function Login() {
 
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4" style={{backgroundImage:`url(${loginBg})`}}>
+        <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4 b" style={{backgroundImage:`url(${loginBg})`, backgroundSize:"cover"}}>
+            {/* login card container */}
             <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
                 <div className="space-y-1">
                     <h2 className="text-2xl font-semibold tracking-tight">Log In</h2>
@@ -78,8 +87,9 @@ export default function Login() {
                 <input type="password" id="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900" />
                 
                 <button type="submit" disabled={submitting} className="mt-1 rounded-lg bg-slate-900 px-4 py-2  font-medium text-sm font-medium text-white transition hover:bg-slate-800 disabled:opacity-60 self-center">Log In</button>
+               {/* alert for validation or login errors */}
                 {error && <p role="alert">{error}</p>}
-
+                {/* link to RegisteratioForm */}
                 <p className="text-sm text-slate-500">Don't have an account! <span className="text-black"><Link to="/register ">Register Now!</Link></span></p>
             </form>
         </div>
