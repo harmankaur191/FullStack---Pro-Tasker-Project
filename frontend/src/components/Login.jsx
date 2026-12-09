@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
+import loginBg from '../assets/loginbg.jpeg';
 
 import { AuthContext } from "../context/authContext";
 // Base API URL laoded from Vite environment variables
@@ -63,7 +64,7 @@ export default function Login() {
 
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
+        <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4" style={`{background-image:url(${loginBg})}`}>
             <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
                 <div className="space-y-1">
                     <h2 className="text-2xl font-semibold tracking-tight">Log In</h2>
