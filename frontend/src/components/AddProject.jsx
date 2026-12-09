@@ -2,21 +2,26 @@ import { useContext, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { AuthContext } from "../context/authContext";
 import { Link } from "react-router";
+
+// Base API URL laoded from Vite environment variables
 const API_URL = import.meta.env.VITE_API_URL
 export default function AddProject() {
 
-    
+    // access token, user info and logout from AuthContext
     const { token, logout, user } = useContext(AuthContext);
     const navigate = useNavigate();
-
+    //Form field states
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
+    //request lock and error feedback states
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
+    // storing userId
     const userId= user?._id;
     async function handleSubmit(e) {
-
+        // prevent default brownser from reload
         e.preventDefault();
+        // check if userId or token is not available, set error and redirect to login before making request
         if (!userId ||!token) {
             setError("unauthorized");
             navigate("/login",{replace:true});
@@ -33,6 +38,7 @@ export default function AddProject() {
         setSubmitting(true);
         setError("");
         try{
+            // making post request and sending prject payload
             const res = await fetch(`${API_URL}/api/projects`,{
                  method:"POST",
             headers:{
@@ -44,7 +50,9 @@ export default function AddProject() {
                 description:description
             }),
             });
+            //safely parse JSON response; fall back to am empty object if non-JSON
             const data = await res.json().catch(()=>({}))
+            //clear session state and redirect if token is invalid or expired
             if(res.status === 401){
                 logout();
                 navigate("/login", {replace:true});
@@ -64,7 +72,7 @@ export default function AddProject() {
         }
 
     }
-    return (<div className="flex min-h-screen items-center justify-center bg-slate-100 px4" >
+    return (<div className="flex min-h-dvh items-center justify-center bg-slate-100 px-4" >
         <form className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm" onSubmit={handleSubmit}>
             <div className="flex justify-between">
                 <h2>

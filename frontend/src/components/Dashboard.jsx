@@ -9,27 +9,31 @@ import { useCallback } from "react";
 import handleDeleteProject from "../utils/handleDeleteProject";
 import bgimage from '../assets/bg.jpeg'
 
-
+// Base API URL loaded from vite environment variables
 const API_URL = import.meta.env.VITE_API_URL
 export default function Dashboard() {
+    // access token, user info and logout from AuthContext
     const { user, token, logout } = useContext(AuthContext);
     const navigate = useNavigate();
+    //prjects list and initial fetch states
     const [projects, setProjects] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-
+    //per project expansion, task loading, error states
     const [expandedProjectId, setExpandedProjectId] = useState(() => new Set());
     const [tasksByProject, setTaskByProject] = useState({});
     const [TaskLoading, setTaskLoading] = useState(null);
     const [taskError, setTaskError] = useState({});
     const [deletingProjectId, setDeletingProjectId] = useState(null);
 
+    //Clears auth session and redirects to login without keeping protect history
     const handleAuthorized = useCallback(() => {
         logout();
         navigate("/login", { replace: true });
 
     }, [logout, navigate]);
 
+    //Fetch user projects on mount or when auth change
     useEffect(() => {
 
 
@@ -37,6 +41,8 @@ export default function Dashboard() {
             navigate("/login", { replace: true });
             return;
         }
+
+        //abort in-process request if the component unmounts or changes
         const controller = new AbortController();
         async function fetchProjects() {
             setLoading(true);
@@ -49,6 +55,8 @@ export default function Dashboard() {
                     },
                     signal: controller.signal,
                 });
+
+                //redirect to login if session token is expired or invalid/unauthorized
                 if (res.status === 401) {
                     logout();
                     navigate("/login", { replace: true });
@@ -59,7 +67,7 @@ export default function Dashboard() {
                     throw new Error(data.message);
                 }
                
-
+                //store projects state
                 setProjects(data.projects);
 
 
@@ -80,6 +88,7 @@ export default function Dashboard() {
         return () => controller.abort();
     }, [token, logout, navigate]);
 
+    //Deletes a project via API helper and removes it from local state
     async function onDeleteProject(projectId) {
         setDeletingProjectId(projectId);
         try {
@@ -91,6 +100,8 @@ export default function Dashboard() {
             setDeletingProjectId(null);
         }
     }
+
+    //toggles a project's task drawer and fetches its task on expansion
     async function handleToggleProject(projectId) {
         const expand = !expandedProjectId.has(projectId);
 
@@ -103,6 +114,8 @@ export default function Dashboard() {
             }
             return next;
         });
+
+        //skip fetching if tasks are already fetches or the project was collapsed
         if (tasksByProject[projectId] || !expand) return;
 
         setTaskLoading(projectId);
@@ -125,27 +138,37 @@ export default function Dashboard() {
             setTaskLoading((prev) => (prev === projectId ? null : prev));
         }
     }
+    //show loading placeholder while initla projects request is in-process
     if (loading) {
         return <p>Loading projects...</p>
     }
 
     return (
+
         <div style={{ backgroundImage: `url(${bgimage})` }} className="min-h-screen flex flex-col p-5 bg-cover gap-5">
+            {/* headers */}
             <h1>Hi, {user?.username}!</h1>
-            {error && <p>{error}</p>}
+            {/* display error if error occurs fetching user info*/}
+            {error && <p className="text-red-800">{error }</p>}
+
+            {/* section header and link to create new project */}
             <div className="flex flex-inline justify-between">
                 <h2 className="">Your Projects</h2>
                 <Link to="/projects/new" className="addTask">Add Project</Link>
             </div>
+
+            {/* if no projects found, render no projects found */}
             {(projects.length === 0) ? <div className="text-slate-700 text-lg font-semibold">
                 No Projects found!
             </div> :
                 <section >
+                    {/* column headers for project rows */}
                      <div className="grid grid-cols-3 items-center px-5 gap-10">
                         <div className="flex self-center">Title</div>
                         <div>Description</div>
                         <div className="flex self-start">Actions</div>
                     </div>
+                    {/* Projects list */}
                     <ul className="flex flex-col gap-2 ">
                        
                         {projects.map((project) => {
@@ -154,6 +177,8 @@ export default function Dashboard() {
                             const isDeleting = deletingProjectId === project._id;
                             return (
                                 <li key={project._id} className="flex flex-col justify-between p-5 border-1 border-gray-400 rounded-md bg-white">
+
+                                    {/* Project details row and action buttons */}
                                     <div className="grid grid-cols-3 gap-10 justify-between">
                                         <div className="flex gap-5">
                                             <button type="button" onClick={() => handleToggleProject(project._id)}>
@@ -172,6 +197,7 @@ export default function Dashboard() {
                                             {/* {isDeleting ? "Deleting": "Delete"} */}
                                         </div>
                                     </div>
+                                    {/* Collapsible tasks drawer for this project */}
                                     {isExpanded && (
                                         <div className=" justify-between">
                                             {TaskLoading === project._id && <p>Loading tasks ...</p>}

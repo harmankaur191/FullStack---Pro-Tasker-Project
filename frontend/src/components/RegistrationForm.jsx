@@ -61,6 +61,7 @@ export default function RegistrationForm() {
                 <div className="space-y-1">
                     <h2 className="text-2xl font-semibold tracking-tight">Register Here!</h2>
                 </div>
+                
                 <label htmlFor="username" className="text-sm font-medium text-slate-700">Username:</label>
                 <input type="text" id="username" value={username} placeholder="Enter your Username" onChange={(e) => setUsername(e.target.value)} required className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900" />
                 <label htmlFor="email" className="text-sm font-medium text-slate-700">Email:</label>
