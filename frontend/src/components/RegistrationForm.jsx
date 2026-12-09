@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router";
-import registerBg from '../assets/regiserbg.png';
+import registerBg from '../assets/registerbg.png';
 // Base API URL laoded from Vite environment variables
 const API_URL = import.meta.env.VITE_API_URL
 
