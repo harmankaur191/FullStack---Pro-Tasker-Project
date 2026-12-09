@@ -8,6 +8,7 @@ import getTasks from "../utils/fetchTasks";
 import { useCallback } from "react";
 import handleDeleteProject from "../utils/handleDeleteProject";
 import bgimage from '../assets/bg.jpeg'
+import dashboardbg from '../assets/dashboardbg.png';
 
 // Base API URL loaded from vite environment variables
 const API_URL = import.meta.env.VITE_API_URL
@@ -145,7 +146,7 @@ export default function Dashboard() {
 
     return (
 
-        <div style={{ backgroundImage: `url(${bgimage})` }} className="min-h-screen flex flex-col p-5 bg-cover gap-5">
+        <div style={{ backgroundImage: `url(${dashboardbg})`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }} className="min-h-screen flex flex-col p-5 bg-cover gap-5">
             {/* headers */}
             <h1>Hi, {user?.username}!</h1>
             {/* display error if error occurs fetching user info*/}

@@ -87,7 +87,7 @@ export default function AddProject() {
             <input type="text" value={description} id="description" placeholder="Enter description" onChange={(e) => setDescription(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"/>
            
             
-            {error && <p>{error}</p>}
+            {error && <p className="text-red-800">{error}</p>}
             <button type="submit" disabled={submitting} className="mt-1 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-sm font-medium text-white transition hover:bg-slate-800 disabled:opacity-60 self-center">Add</button>
         </form>
     </div>)
