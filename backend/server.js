@@ -14,7 +14,7 @@ const PORT = process.env.PORT || 3001;
 const app = express();
 
 app.use(express.json());
-const allowedOrigin = process.env.CLIENT_URL || "http://localhost:5173"
+const allowedOrigin = (process.env.CLIENT_URL || "http://localhost:5173").replace(/\/+$/,"");
 app.use(
     cors({
         origin:allowedOrigin,
