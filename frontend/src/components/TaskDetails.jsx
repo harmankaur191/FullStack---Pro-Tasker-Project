@@ -68,8 +68,8 @@ export default function TaskDetails() {
                     <Link to="/dashboard" className="text-sm font-medium text-gray-600 hover:text-gray-900">
                         Back to Dashboard</Link>
                     <div className="flex gap-2">
-                        <Link className="text-sm font-medium text-gray-600 hover:text-gray-900 p-1 bg-gray-200 rounded-lg" to={`/tasks/${task._id}/edit`} state={{task}} >Edit</Link>
-                        <button className="text-sm font-medium text-gray-600 hover:text-gray-900  bg-gray-200 p-1 rounded-lg" onClick={handleDeleteTask}>Delete</button>
+                        <Link className="text-base font-medium text-gray-600 hover:text-gray-900 py-1 px-2 bg-gray-200 rounded-lg" to={`/tasks/${task._id}/edit`} state={{task}} >Edit</Link>
+                        <button className="text-base font-medium text-gray-600 hover:text-gray-900  bg-gray-200 py-1 px-2 rounded-lg" onClick={handleDeleteTask}>Delete</button>
 
                     </div>
 

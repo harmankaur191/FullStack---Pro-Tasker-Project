@@ -6,8 +6,14 @@ import Logout from "./Logout";
 export default function Navbar(){
 
     const {isLoggedIn} = useContext(AuthContext);
+    if(!isLoggedIn){
+        return null;
+    }
     return(
-        <nav className="bg-black text-white py-5 flex flex-inline justify-end px-5">
+
+        <nav className=" text-white py-5 flex flex-inline justify-between px-6 font-semibold">
+            <div className="font-bold text-lg">Pro-Tasker</div>
+            
             {isLoggedIn?(
                 <>
                 {/* // <><Link to='/dashboard'>Dashboard</Link> */}
@@ -15,8 +21,8 @@ export default function Navbar(){
                 </>
             ):(
                 <>
-                    <Link to="/login">LogIn</Link>
-                    <Link  to="/register">Register</Link>
+                    {/* <Link to="/login">LogIn</Link>
+                    <Link  to="/register">Register</Link> */}
                 </>
             )}
             

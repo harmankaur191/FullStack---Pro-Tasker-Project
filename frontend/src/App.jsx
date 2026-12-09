@@ -14,6 +14,7 @@ import AddProject from './components/AddProject';
 import EditProject from './components/EditProject';
 import TaskDetails from './components/TaskDetails';
 import EditTask from './components/EditTask';
+import { Navigate } from 'react-router';
 function App() {
 
   return (
@@ -21,7 +22,7 @@ function App() {
       <Navbar/>
     <Routes>
     
-        <Route path ="/" element={<Homepage />} />
+        <Route path ="/" element={<Navigate to="/login" replace />} />
         <Route path="/register" element={<RegistrationForm/>} />
         <Route path="/login" element={<Login/>}/>
         <Route path="projects/new" element={<AddProject/>} />

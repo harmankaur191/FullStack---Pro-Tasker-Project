@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import getTasks from "../utils/fetchTasks";
 import { useCallback } from "react";
 import handleDeleteProject from "../utils/handleDeleteProject";
+import bgimage from '../assets/bg.jpeg'
 
 
 const API_URL = import.meta.env.VITE_API_URL
@@ -57,9 +58,11 @@ export default function Dashboard() {
                 if (!res.ok) {
                     throw new Error(data.message);
                 }
-                console.log(data);
+               
 
                 setProjects(data.projects);
+
+
             } catch (e) {
                 if (e.name !== "AbortError") {
                     setError(e.message || "Failed to load projects");
@@ -73,6 +76,7 @@ export default function Dashboard() {
 
         }
         fetchProjects();
+
         return () => controller.abort();
     }, [token, logout, navigate]);
 
@@ -126,82 +130,87 @@ export default function Dashboard() {
     }
 
     return (
-        <div className="flex flex-col p-5 gap-5">
+        <div style={{ backgroundImage: `url(${bgimage})` }} className="min-h-screen flex flex-col p-5 bg-cover gap-5">
             <h1>Hi, {user?.username}!</h1>
             {error && <p>{error}</p>}
             <div className="flex flex-inline justify-between">
                 <h2 className="">Your Projects</h2>
                 <Link to="/projects/new" className="addTask">Add Project</Link>
             </div>
-            <section>
+            {(projects.length === 0) ? <div className="text-slate-700 text-lg font-semibold">
+                No Projects found!
+            </div> :
+                <section >
+                     <div className="grid grid-cols-3 items-center px-5 gap-10">
+                        <div className="flex self-center">Title</div>
+                        <div>Description</div>
+                        <div className="flex self-start">Actions</div>
+                    </div>
+                    <ul className="flex flex-col gap-2 ">
+                       
+                        {projects.map((project) => {
+                            const isExpanded = expandedProjectId.has(project._id);
+                            const tasks = tasksByProject[project._id] || [];
+                            const isDeleting = deletingProjectId === project._id;
+                            return (
+                                <li key={project._id} className="flex flex-col justify-between p-5 border-1 border-gray-400 rounded-md">
+                                    <div className="grid grid-cols-3 gap-10 justify-between">
+                                        <div className="flex gap-5">
+                                            <button type="button" onClick={() => handleToggleProject(project._id)}>
+                                                <h4>{project.title}</h4>
+                                            </button>
+                                        </div>
+                                        <div className="description">
 
+                                            {project.description}
+                                        </div>
 
-                <ul className="flex flex-col gap-2 ">
-                    {projects.map((project) => {
-                        const isExpanded = expandedProjectId.has(project._id);
-                        const tasks = tasksByProject[project._id] || [];
-                        const isDeleting = deletingProjectId === project._id;
-                        return (
-                            <li key={project._id} className="flex flex-col justify-between p-5 border-1 border-gray-400 rounded-md">
-                                <div className="flex flex-inline gap-10 justify-between">
-                                    <div className="flex gap-5">
-                                        <button type="button" onClick={() => handleToggleProject(project._id)}>
-                                            <h4>{project.title}</h4>
-                                        </button>
+                                        <div className="flex flex-col items-center gap-2 sm:flex-row sm:items-center sm:gap-3 md:gap-5">
+                                            <Link to={`/projects/${project._id}/tasks`} className="bg-blue-600 px-3 py-1 rounded-md text-white"> Add Task</Link>
+                                            <Link to={`/projects/${project._id}/edit`} state={{ project }} className="bg-gray-700 px-3 py-1 rounded-md text-white">Edit</Link>
+                                            <button type="button" onClick={() => onDeleteProject(project._id)} disabled={isDeleting} className="bg-red-600  py-1 px-3 rounded-md text-white">Delete</button>
+                                            {/* {isDeleting ? "Deleting": "Delete"} */}
+                                        </div>
                                     </div>
-                                    <div className="description">
+                                    {isExpanded && (
+                                        <div className=" justify-between">
+                                            {TaskLoading === project._id && <p>Loading tasks ...</p>}
+                                            {taskError[project._id] && (<p>{taskError[project._id]}</p>)}
+                                            {TaskLoading !== project._id && !taskError[project._id] && (tasks.length === 0 ?
+                                                (<p>No Tasks for this project</p>) : (
+                                                    <ul className="flex flex-col gap-3 ">
+                                                        Tasks
+                                                        {tasks.map((task) => (
+                                                            <li key={task._id} className="flex border-1 border-gray-400 p-2 rounded-md justify-between gap-2">
+                                                                <Link to={`/tasks/${task._id}`} state={{ task, projectId: project._id }} className="w-full grid grid-cols-3 justify-between"><span> {task.title}</span>
 
-                                        {project.description}
-                                    </div>
+                                                                    <p> <span>{task.description}</span></p>
 
+                                                                    <section className="flex flex-inline gap-1">
+                                                                        <p>
+                                                                            <span>{task.status}</span>
+                                                                        </p>
+                                                                        {/* <p className="text-sm font-medium text-slate-700">Due Date:
+                                                                            <span>{task.status}</span>
+                                                                        </p> */}
+                                                                    </section>
+                                                                </Link>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                )
+                                            )}
 
+                                        </div>
+                                    )}
 
-                                    <div className="flex gap-5">
-                                        <Link to={`/projects/${project._id}/tasks`} className="bg-blue-600 px-3 py-1 rounded-md text-white"> Add Task</Link>
-                                        <Link to={`/projects/${project._id}/edit`} state={{ project }} className="bg-green-600 px-3 py-1rounded-md text-white">Edit</Link>
-                                        <button type="button" onClick={() => onDeleteProject(project._id)} disabled={isDeleting} className="bg-red-600  py-1 px-3 rounded-md text-white">Delete</button>
-                                        {/* {isDeleting ? "Deleting": "Delete"} */}
-                                    </div>
-                                </div>
-                                {isExpanded && (
-                                    <div>
-                                        {TaskLoading === project._id && <p>Loading tasks ...</p>}
-                                        {taskError[project._id] && (<p>{taskError[project._id]}</p>)}
-                                        {TaskLoading !== project._id && !taskError[project._id] && (tasks.length === 0 ?
-                                            (<p>No Tasks for this project</p>) : (
-                                                <ul className="flex flex-col gap-3 ">
-                                                    Tasks
-                                                    {tasks.map((task) => (
-                                                        <li key={task._id} className="flex border-1 border-gray-400 p-2 rounded-md justify-between gap-2">
-                                                            <Link to={`/tasks/${task._id}`} state={{ task, projectId: project._id }}>{task.title}
-                                                            
-                                                                <p>{task.description}</p>
-                                                               
-                                                            <section className="flex flex-inline">
-                                                                <p>Status:
-                                                                   <span>{task.status}</span>
-                                                                </p>
-                                                                <p>Due Date:
-                                                                   <span>{task.status}</span>
-                                                                </p>
-                                                            </section>
-                                                            </Link>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            )
-                                        )}
+                                </li>
 
-                                    </div>
-                                )}
+                            )
+                        })}
 
-                            </li>
-
-                        )
-                    })}
-
-                </ul>
-            </section>
+                    </ul>
+                </section>}
         </div>
     )
 }

@@ -1,62 +1,69 @@
 import { useContext } from "react";
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 import { AuthContext } from "../context/authContext";
 
 const API_URL = import.meta.env.VITE_API_URL
-export default function Login(){
-    const {login, user} = useContext(AuthContext);
+export default function Login() {
+    const { login, user } = useContext(AuthContext);
     const navigate = useNavigate();
     const [error, setError] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [submitting, setSubmitting] = useState(false);
 
-    async function handleSubmit(e){
+    async function handleSubmit(e) {
         e.preventDefault();
-       setError("");
-       setSubmitting(true);
+        setError("");
+        setSubmitting(true);
 
-        try{
-            const res = await fetch(`${API_URL}/api/users/login`,{
-                method:'POST',
-                headers:{'Content-Type':'application/json'},
-                body:JSON.stringify({email, password})
+        try {
+            const res = await fetch(`${API_URL}/api/users/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
             });
 
             const data = await res.json();
-            if(!res.ok){
+            if (!res.ok) {
                 throw new Error(data.message || 'Login Failed')
             }
-            if(data.token){
+            if (data.token) {
                 login(data.token, data.user);
-                
-            }else{
+
+            } else {
                 throw new Error("No token returned by server");
             }
             navigate("/dashboard")
-        }catch(e){
+        } catch (e) {
             setError(e.message || 'Login Failed');
-        }finally{
+        } finally {
             setSubmitting(false);
         }
 
     }
 
 
-    return(
-        
-        <form onSubmit={handleSubmit} className="flex flex-col border-1 border-solid w-fit p-5 justify-self-center h-fit self-center">
-            <h2>
-                Log In
-            </h2>
-            <label>Email Address:</label>
-            <input type="email" id="email" placeholder="Enter your email address" value={email} onChange={(e)=>setEmail(e.target.value)}/>
-            <label>Password:</label>
-            <input type="password" id="password" placeholder="Enter your password" value={password} onChange={(e)=>setPassword(e.target.value)}/>
-            <button type="submit" disabled={submitting} className="border-solid border-1">Log In</button>
-            {error && <p role="alert">{error}</p>}
-        </form>
+    return (
+        <div className="flex min-h-screen items-center justify-center bg-slate-100 px4">
+            <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+                <div className="space-y-1">
+                    <h2 className="text-2xl font-semibold tracking-tight">Log In</h2>
+
+                    <p className="text-sm text-slate-500">Sign In to acces your projects and tasks.</p>
+                </div>
+                <label htmlFor="email" className="text-sm font-medium text-slate-700">Email Address:</label>
+                <input type="email" id="email" placeholder="Enter your email address" value={email} onChange={(e) => setEmail(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                
+                <label htmlFor="password" className="text-sm font-medium text-slate-700">Password:</label>
+                <input type="password" id="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900" />
+                
+                <button type="submit" disabled={submitting} className="mt-1 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-sm font-medium text-white transition hover:bg-slate-800 disabled:opacity-60 self-center">Log In</button>
+                {error && <p role="alert">{error}</p>}
+
+                <p className="text-sm text-slate-500">Don't have an account! <span className="text-black"><Link to="/register ">Register Now!</Link></span></p>
+            </form>
+        </div>
     )
 }
