@@ -23,7 +23,11 @@ const projectSchema = new Schema({
     createdAt:{
         type: Date,
     default: Date.now,
-    }
+    },
+    collaborators:[{
+        type:Schema.Types.ObjectId,
+        ref: User,
+    }],
 });
 
 const Project = model('Project', projectSchema);

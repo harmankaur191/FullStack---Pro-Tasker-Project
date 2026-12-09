@@ -1,16 +1,60 @@
-# React + Vite
+# Full-Stack MERN Application - Pro - Tasker
+A full-stack task and project management web application built with React, Vite, Tailwind CSS, Node.js, Express, and MongoDB. Users can register and log in, create and manage projects, organize and update tasks.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Live Demo
 
-Currently, two official plugins are available:
+- Frontend: - https://fullstack-pro-tasker-project-1.onrender.com
+- Backend API: - https://fullstack-pro-tasker-project.onrender.com
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Authentication:** User registration and login with token-based authorization.
+- **Project Management:** Create, view, update, and delete projects in a responsive dashboard grid.
+- **Task Management:** View tasks within a project, create new tasks, and update task details or completion/status.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- **Frontend:** React, Vite, Tailwind CSS, React Router
+- **Backend:** Node.js, Express, Mongoose, MongoDB, JWT, CORS
+- **Deployment:** Render (Static Site for frontend + Web Service for backend)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+---
+
+## Local Setup & Running Locally
+
+### Prerequisites
+
+- **Node.js** (v18 or higher) and **npm**
+- **MongoDB** (a MongoDB Atlas cluster URI or a local MongoDB instance)
+
+### 1. Clone the Repository
+
+```bash
+git clone <your-repository-url>
+cd <your-repository-folder>
+
+### 2. Backend Setup 
+- Navigate to backend/server directory and install dependencies.
+- Start backend server
+
+### 3. Front-end Setup
+- navigate to frontend/directory and install dependencies.
+- Start the Vite development Server.
+
+
+
+### Endpoints-
+
+| Resource | Method | Endpoint | Auth | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| Users | `POST` | `/api/users/register` | Public | Register a new user account and return a JWT token and user details. |
+| Users | `POST` | `/api/users/login` | Public | Authenticate an existing user and return a JWT token and user details. |
+| Projects | `GET` | `/api/projects` | Required | List all projects belonging to the authenticated user. |
+| Projects | `GET` | `/api/projects/:projectId` | Required | Get details for a single project owned by the authenticated user. |
+| Projects | `POST` | `/api/projects` | Required | Create a new project owned by the authenticated user. |
+| Projects | `PUT` | `/api/projects/:projectId` | Required | Update a project's title, description, or metadata. |
+| Projects | `DELETE` | `/api/projects/:projectId` | Required | Delete a project and its associated tasks. |
+| Tasks | `GET` | `/api/projects/:projectId/tasks` | Required | Fetch all tasks belonging to a specific project. |
+| Tasks | `POST` | `/api/projects/:projectId/tasks` | Required | Create a new task within a specific project. |
+| Tasks | `PUT` | `/api/tasks/:taskId` | Required | Update a task's title, description, status, or due date. |
+| Tasks | `DELETE` | `/api/tasks/:taskId` | Required | Delete a task from a project. |
