@@ -2,7 +2,7 @@ const API_URL = import.meta.env.VITE_API_URL
 import { useContext, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { AuthContext } from "../context/authContext";
-
+import Bluebg from '../assets/bluebg.png'
 export default function EditTask() {
 
     const { taskId } = useParams();
@@ -84,7 +84,7 @@ export default function EditTask() {
 
     }
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-100 px4">
+        <div className="flex min-h-dvh items-center justify-center bg-slate-100 px4"style={{backgroundImage:`url(${Bluebg})`, backgroundSize:"cover", backgroundPosition:"center", backgroundRepeat:"no-repeat"}}>
             <form className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm" onSubmit={handleSubmit}>
                 <div className="space-y-1">
                      <h2 className="text-2xl font-semibold tracking-tight">Edit Task</h2>

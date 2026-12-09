@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { AuthContext } from "../context/authContext";
 import { createTask } from "../utils/fetchTasks";
+import Bluebg from '../assets/bluebg.png'
 import { Link } from "react-router";
 
 export default function AddTaskPage(){
@@ -68,7 +69,7 @@ export default function AddTaskPage(){
     }
 
     return(
-        <div className="flex min-h-dvh items-center justify-center bg-slate-100 px-4">
+        <div className="flex min-h-dvh items-center justify-center bg-slate-100 px-4" style={{backgroundImage:`url(${Bluebg})`, backgroundSize:"cover", backgroundPosition:"center", backgroundRepeat:"no-repeat"}}>
             <form className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm" onSubmit={handleSubmit}>
                 <div className="flex justify-between">
                     <h1>Pro-Tasker</h1>

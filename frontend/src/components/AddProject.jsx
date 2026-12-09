@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { AuthContext } from "../context/authContext";
 import { Link } from "react-router";
-
+import Bluebg from '../assets/bluebg.png'
 // Base API URL laoded from Vite environment variables
 const API_URL = import.meta.env.VITE_API_URL
 export default function AddProject() {
@@ -58,6 +58,7 @@ export default function AddProject() {
                 navigate("/login", {replace:true});
                 return;
             }
+            
             if(!res.ok){
                 throw new Error(data.message || "Failed to add project");
             }
@@ -72,7 +73,7 @@ export default function AddProject() {
         }
 
     }
-    return (<div className="flex min-h-dvh items-center justify-center bg-slate-100 px-4" >
+    return (<div className="flex min-h-dvh items-center justify-center bg-slate-100 px-4" style={{backgroundImage:`url(${Bluebg})`, backgroundSize:"cover", backgroundPosition:"center", backgroundRepeat:"no-repeat"}} >
         <form className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm" onSubmit={handleSubmit}>
             <div className="flex justify-between">
                 <h2>
