@@ -164,7 +164,7 @@ export default function Dashboard() {
             </div> :
                 <section >
                     {/* column headers for project rows */}
-                     <div className="grid grid-cols-3 items-center px-5 gap-10">
+                     <div className="grid grid-cols-3 items-center px-5 gap-10 font-bold text-lg">
                         <div className="flex self-center">Title</div>
                         <div>Description</div>
                         <div className="flex self-start">Actions</div>
