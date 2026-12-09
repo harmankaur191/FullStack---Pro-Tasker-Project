@@ -72,7 +72,7 @@ export default function Login() {
 
 
     return (
-        <div className="flex min-h-dvh items-center justify-center bg-slate-100 px-4 b" style={{backgroundImage:`url(${loginBg})`, backgroundSize:"cover", backgroundPosition:"center", backgroundRepeat:"no-repeat"}}>
+        <div className="flex min-h-dvh items-center justify-center bg-slate-100 px-4 b" style={{backgroundImage:`url(${registerBg})`, backgroundSize:"cover", backgroundPosition:"center", backgroundRepeat:"no-repeat"}}>
             {/* login card container */}
             <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
                 <div className="space-y-1">
