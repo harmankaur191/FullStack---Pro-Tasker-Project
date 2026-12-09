@@ -48,6 +48,7 @@ export default function AddTaskPage(){
                 description:description,
                 status,
             }, token);
+            alert("Task added successfully");
             // return to dashboard after successfull task creation
             navigate("/dashboard",{replace:true});
         }catch(e){
