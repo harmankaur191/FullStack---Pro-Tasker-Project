@@ -54,8 +54,11 @@ export default function AddTaskPage(){
     return(
         <div className="flex min-h-screen items-center justify-center bg-slate-100 px4">
             <form className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm" onSubmit={handleSubmit}>
-                <div>
+                <div className="flex justify-between">
                     <h2 className="text-2xl font-semibold tracking-tight">Add Task</h2>
+                    <Link to="/dashboard" className="text-sm font-medium text-gray-600 hover:text-gray-900">
+                        Back to Dashboard
+                        </Link>
                 </div>
                 <label htmlFor="task-title" className="text-sm font-medium text-slate-700">Title</label>
                 <input type="text" value={title} id="title" placeholder="Enter title" onChange={(e)=>setTitle(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"/>
