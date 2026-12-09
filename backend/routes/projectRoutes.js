@@ -104,11 +104,11 @@ router.put('/projects/:id', async(req, res)=>{
         if(project.user.toString() !== user.toString()){
             return res.status(403).json({message: 'User is not authorized to update this project'})
         }
-        if(!req.body.name && !req.body.description){
-            return res.status(400).json({message: 'Either name or description of project required'})
+        if(!req.body.title && !req.body.description){
+            return res.status(400).json({message: 'Either title or description of project required'})
         }
-        if(req.body.name !== undefined){
-            project.name = req.body.name;
+        if(req.body.title !== undefined){
+            project.title = req.body.title;
 
         }
         if(req.body.description !== undefined){

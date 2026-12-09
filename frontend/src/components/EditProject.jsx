@@ -85,7 +85,8 @@ export default function EditProject() {
     return (
         <div className="flex min-h-dvh items-center justify-center bg-slate-100 px4" style={{ backgroundImage: `url(${Bluebg})`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
             <form className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm" onSubmit={handleSubmit}>
-                <div className="flex items-center justify-between "><h2>Edit Project</h2>
+                <div className="flex items-center justify-between ">
+                    <h2>Edit Project</h2>
                     <Link to="/dashboard" className="text-sm font-medium text-gray-600 hover:text-gray-900">
                         Back to Dashboard
                     </Link></div>
