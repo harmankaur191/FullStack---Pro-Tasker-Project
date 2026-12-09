@@ -153,7 +153,7 @@ export default function Dashboard() {
                             const tasks = tasksByProject[project._id] || [];
                             const isDeleting = deletingProjectId === project._id;
                             return (
-                                <li key={project._id} className="flex flex-col justify-between p-5 border-1 border-gray-400 rounded-md">
+                                <li key={project._id} className="flex flex-col justify-between p-5 border-1 border-gray-400 rounded-md bg-white">
                                     <div className="grid grid-cols-3 gap-10 justify-between">
                                         <div className="flex gap-5">
                                             <button type="button" onClick={() => handleToggleProject(project._id)}>
