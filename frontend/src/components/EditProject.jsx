@@ -1,31 +1,39 @@
-const API_URL = import.meta.env.VITE_API_URL
+
 import { useContext, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { AuthContext } from "../context/authContext";
 import Bluebg from '../assets/bluebg.png'
 import { Link } from "react-router";
-export default function EditProject() {
 
+//Base API URL
+const API_URL = import.meta.env.VITE_API_URL
+export default function EditProject() {
+    //Route parameter, auth context and react router navigation/location helpers
     const { projectId } = useParams();
     const { token, logout } = useContext(AuthContext);
     const navigate = useNavigate();
     const location = useLocation();
+
+    //Read and store project passed via React Router state
     const project = location.state?.project;
     const targetId = project?._id || projectId;
+    //controlled form inputs pre-filled with existing data
     const [title, setTitle] = useState(project?.title || "");
     const [description, setDescription] = useState(project?.description || "");
-
+    //validation error states
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState("");
 
     async function handleSubmit(e) {
+        //prevent default browser page reload on form submission
         e.preventDefault();
+        //clear session and redirect if missin auth token
         if (!token) {
             logout();
             navigate("/login", { replace: true });
             return;
         }
-
+        
         if (!title) {
             setError("Title is required");
             return;
@@ -34,7 +42,9 @@ export default function EditProject() {
             setError("Description is required.");
             return;
         }
+        //lock submit button and clear any prior error before make request
         setSubmitting(true);
+        
         setError("");
         try {
             const res = await fetch(`${API_URL}/api/projects/${targetId}`, {
@@ -49,6 +59,7 @@ export default function EditProject() {
                 }),
             });
             const data = await res.json().catch(() => ({}))
+            //clear session and redirect if unauthorized
             if (res.status === 401) {
                 logout();
                 navigate("/login", { replace: true });
@@ -64,6 +75,8 @@ export default function EditProject() {
             setError(e.message || "Failed to update project");
 
         } finally {
+
+            //re-enable submit button once the request completes
             setSubmitting(false);
         }
 
@@ -72,7 +85,7 @@ export default function EditProject() {
     return (
         <div className="flex min-h-dvh items-center justify-center bg-slate-100 px4" style={{ backgroundImage: `url(${Bluebg})`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
             <form className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm" onSubmit={handleSubmit}>
-                <div className="space-y-1"><h2>Edit Project</h2>
+                <div className="flex items-center justify-between "><h2>Edit Project</h2>
                     <Link to="/dashboard" className="text-sm font-medium text-gray-600 hover:text-gray-900">
                         Back to Dashboard
                     </Link></div>
