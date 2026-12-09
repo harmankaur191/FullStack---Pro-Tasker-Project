@@ -71,7 +71,7 @@ async function  handleSubmit(e){
                 
                 <button type="submit" disabled={submitting} className="mt-1 rounded-lg bg-slate-900 px-4 py-2 font-medium text-sm font-medium text-white transition hover:bg-slate-800 disabled:opacity-60 self-center">Register</button>
                
-               //display error messages
+               {/* display error messages */}
                 {error && <p role ="alert" className="text-red-800">{error}</p>}
             </form>
         </div>
