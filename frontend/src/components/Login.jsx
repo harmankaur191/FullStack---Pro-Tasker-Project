@@ -1,20 +1,37 @@
 import { useContext } from "react";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 
 import { AuthContext } from "../context/authContext";
-
+// Base API URL laoded from Vite environment variables
 const API_URL = import.meta.env.VITE_API_URL
 export default function Login() {
+    //access authentication state and login updates from AuthContext
     const { login, user } = useContext(AuthContext);
     const navigate = useNavigate();
+
+    //Form inout values and UI feedback states
     const [error, setError] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [submitting, setSubmitting] = useState(false);
 
+    //redirect immediately if the user is already authenticated
+    if(user){
+        return <Navigate to="/dashboard" replace />
+    }
+
     async function handleSubmit(e) {
         e.preventDefault();
+
+        if(!email){
+            setError("Email address is required");
+            return;
+        }
+         if(!password){
+            setError("password is required");
+            return;
+        }
         setError("");
         setSubmitting(true);
 
@@ -35,7 +52,7 @@ export default function Login() {
             } else {
                 throw new Error("No token returned by server");
             }
-            navigate("/dashboard")
+            navigate("/dashboard", {replace: true});
         } catch (e) {
             setError(e.message || 'Login Failed');
         } finally {
@@ -46,7 +63,7 @@ export default function Login() {
 
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-100 px4">
+        <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
             <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
                 <div className="space-y-1">
                     <h2 className="text-2xl font-semibold tracking-tight">Log In</h2>
@@ -59,7 +76,7 @@ export default function Login() {
                 <label htmlFor="password" className="text-sm font-medium text-slate-700">Password:</label>
                 <input type="password" id="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900" />
                 
-                <button type="submit" disabled={submitting} className="mt-1 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-sm font-medium text-white transition hover:bg-slate-800 disabled:opacity-60 self-center">Log In</button>
+                <button type="submit" disabled={submitting} className="mt-1 rounded-lg bg-slate-900 px-4 py-2  font-medium text-sm font-medium text-white transition hover:bg-slate-800 disabled:opacity-60 self-center">Log In</button>
                 {error && <p role="alert">{error}</p>}
 
                 <p className="text-sm text-slate-500">Don't have an account! <span className="text-black"><Link to="/register ">Register Now!</Link></span></p>
