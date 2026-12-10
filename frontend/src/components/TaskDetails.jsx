@@ -20,7 +20,7 @@ export default function TaskDetails() {
     const [deleting, setDeleting] = useState(false);
     // checks whether task is not null
     if (!task) {
-        return (<div className="min-h-screen bg-gray-50 flex items-center p-6">
+        return (<div className="min-h-screen bg-gray-50 flex items-start p-6">
             <p>Task details not found.</p>
             <Link to="/dashboard" className="inline-block rounded-lg bg-gray-900 px-3 py2 text-sm font-medium text-white hover:bg-gray-800">
                 Back to dashboard
